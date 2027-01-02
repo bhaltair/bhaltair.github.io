@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f8f7f4" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="module" crossorigin src="/assets/index-TX4Vyafa.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-C727hyM1.css">
+      <title>Web Crypto 实战：无服务端也能做可靠的登录认证 · 上下文</title>
+    <meta name="description" content="用 PBKDF2 与 AES-GCM 保护云端写入凭据，理清「能做什么」与「不能做什么」。" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://bhaltair.github.io/post/web-crypto-auth/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="上下文" />
+    <meta property="og:title" content="Web Crypto 实战：无服务端也能做可靠的登录认证 · 上下文" />
+    <meta property="og:description" content="用 PBKDF2 与 AES-GCM 保护云端写入凭据，理清「能做什么」与「不能做什么」。" />
+    <meta property="og:url" content="https://bhaltair.github.io/post/web-crypto-auth/" />
+    <meta property="og:image" content="https://fastly.jsdelivr.net/gh/bhaltair/blog-theme-data@main/storage/cover-crypto-v3.svg" />
+    <script id="page-json-ld" type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"Web Crypto 实战：无服务端也能做可靠的登录认证","description":"用 PBKDF2 与 AES-GCM 保护云端写入凭据，理清「能做什么」与「不能做什么」。","articleBody":"问题从哪儿来\n\n静态站点要写入云端数据，总得有一把「钥匙」。如果把 token 明文塞进前端代码，任何访问者按一下 F12 就能拿走它——这显然不行。\n\n我的做法是：用管理员密码派生密钥，把写入凭据加密后再放到公开仓库里。\n加密流程\n\n管理员密码 + 随机 salt\n        │  PBKDF2-SHA256 (600,000 次迭代)\n        ▼\n   32 字节 AES 密钥\n        │  AES-256-GCM 加密 (随机 12 字节 IV)\n        ▼\n   auth.json 中的 ciphertext + tag\n\n登录时，浏览器用输入的密码重新派生密钥并尝试解密。AES-GCM 自带完整性校验：密码错误会直接解密失败，不需要额外存储密码哈希；解密成功后才在内存里取出云端写入 token。\n关键实现\n\nconst keyMaterial = await crypto.subtle.importKey(\n  'raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']\n);\nconst key = await crypto.subtle.deriveKey(\n  { name: 'PBKDF2', salt, iterations: 600000, hash: 'SHA-256' },\n  keyMaterial,\n  { name: 'AES-GCM', length: 256 },\n  false,\n  ['decrypt']\n);\nconst plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, ciphertext);\n必须说清楚的边界\n\n- 这是单管理员的凭据保护，不是多用户账号系统。\n- 密文公开可见，因此密码强度就是最后一道防线，请务必使用足够长的随机密码。\n- token 本身建议换成仅授权单个仓库的 fine-grained PAT，把影响范围降到最低。\n- 登出时清空内存中的 token；不要把它写进 localStorage。\n\n安全设计最重要的一步，往往是诚实地说出自己保护了什么、没有保护什么。","wordCount":387,"image":["https://fastly.jsdelivr.net/gh/bhaltair/blog-theme-data@main/storage/cover-crypto-v3.svg"],"datePublished":"2026-12-12T20:10:00.000Z","dateModified":"2026-12-13T08:00:00.000Z","inLanguage":"zh-CN","keywords":"前端, 安全","articleSection":"前端","mainEntityOfPage":{"@type":"WebPage","@id":"https://bhaltair.github.io/post/web-crypto-auth/"},"author":{"@type":"Person","name":"bhaltair","url":"https://bhaltair.github.io/about/"},"publisher":{"@type":"Organization","name":"上下文","url":"https://bhaltair.github.io"},"isAccessibleForFree":true},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://bhaltair.github.io/"},{"@type":"ListItem","position":2,"name":"Web Crypto 实战：无服务端也能做可靠的登录认证","item":"https://bhaltair.github.io/post/web-crypto-auth/"}]}]</script>
+  </head>
+  <body>
+    <div id="root"><article class="container post-page">
+    <header class="post-header">
+      <h1>Web Crypto 实战：无服务端也能做可靠的登录认证</h1>
+      <section class="post-lead" aria-label="文章摘要"><span class="tldr-label">摘要</span><p>用 PBKDF2 与 AES-GCM 保护云端写入凭据，理清「能做什么」与「不能做什么」。</p></section>
+      <div class="post-meta post-meta-large">
+        <span><time datetime="2026-12-12T20:10:00.000Z">2026 年 12 月 13 日</time></span>
+        <span><a href="/tags/%E5%89%8D%E7%AB%AF/" class="tag-chip small">前端</a><a href="/tags/%E5%AE%89%E5%85%A8/" class="tag-chip small">安全</a></span>
+      </div>
+    </header>
+    <div class="post-hero-image"><img src="https://fastly.jsdelivr.net/gh/bhaltair/blog-theme-data@main/storage/cover-crypto-v3.svg" alt="Web Crypto 实战：无服务端也能做可靠的登录认证" /></div>
+    <div class="markdown-body"><h2 id="问题从哪儿来">问题从哪儿来</h2>
+<p>静态站点要写入云端数据，总得有一把「钥匙」。如果把 token 明文塞进前端代码，任何访问者按一下 F12 就能拿走它——这显然不行。</p>
+<p>我的做法是：<strong>用管理员密码派生密钥，把写入凭据加密后再放到公开仓库里</strong>。</p>
+<h3 id="加密流程">加密流程</h3>
+<div class="code-block"><div class="code-header"><span>text</span><button type="button" class="code-copy" title="复制代码">复制</button></div><pre><code class="hljs language-text">管理员密码 + 随机 salt
+        │  PBKDF2-SHA256 (600,000 次迭代)
+        ▼
+   32 字节 AES 密钥
+        │  AES-256-GCM 加密 (随机 12 字节 IV)
+        ▼
+   auth.json 中的 ciphertext + tag</code></pre></div>
+<p>登录时，浏览器用输入的密码重新派生密钥并尝试解密。AES-GCM 自带完整性校验：密码错误会直接解密失败，不需要额外存储密码哈希；解密成功后才在<strong>内存</strong>里取出云端写入 token。</p>
+<h3 id="关键实现">关键实现</h3>
+<div class="code-block"><div class="code-header"><span>ts</span><button type="button" class="code-copy" title="复制代码">复制</button></div><pre><code class="hljs language-ts"><span class="hljs-keyword">const</span> keyMaterial = <span class="hljs-keyword">await</span> crypto.<span class="hljs-property">subtle</span>.<span class="hljs-title function_">importKey</span>(
+  <span class="hljs-string">&#x27;raw&#x27;</span>, <span class="hljs-keyword">new</span> <span class="hljs-title class_">TextEncoder</span>().<span class="hljs-title function_">encode</span>(password), <span class="hljs-string">&#x27;PBKDF2&#x27;</span>, <span class="hljs-literal">false</span>, [<span class="hljs-string">&#x27;deriveKey&#x27;</span>]
+);
+<span class="hljs-keyword">const</span> key = <span class="hljs-keyword">await</span> crypto.<span class="hljs-property">subtle</span>.<span class="hljs-title function_">deriveKey</span>(
+  { <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;PBKDF2&#x27;</span>, salt, <span class="hljs-attr">iterations</span>: <span class="hljs-number">600000</span>, <span class="hljs-attr">hash</span>: <span class="hljs-string">&#x27;SHA-256&#x27;</span> },
+  keyMaterial,
+  { <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;AES-GCM&#x27;</span>, <span class="hljs-attr">length</span>: <span class="hljs-number">256</span> },
+  <span class="hljs-literal">false</span>,
+  [<span class="hljs-string">&#x27;decrypt&#x27;</span>]
+);
+<span class="hljs-keyword">const</span> plain = <span class="hljs-keyword">await</span> crypto.<span class="hljs-property">subtle</span>.<span class="hljs-title function_">decrypt</span>({ <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;AES-GCM&#x27;</span>, iv }, key, ciphertext);</code></pre></div>
+<h3 id="必须说清楚的边界">必须说清楚的边界</h3>
+<ul>
+<li>这是<strong>单管理员的凭据保护</strong>，不是多用户账号系统。</li>
+<li>密文公开可见，因此密码强度就是最后一道防线，请务必使用足够长的随机密码。</li>
+<li>token 本身建议换成仅授权单个仓库的 fine-grained PAT，把影响范围降到最低。</li>
+<li>登出时清空内存中的 token；不要把它写进 localStorage。</li>
+</ul>
+<p>安全设计最重要的一步，往往是诚实地说出自己保护了什么、没有保护什么。</p>
+</div>
+  </article></div>
+  </body>
+</html>

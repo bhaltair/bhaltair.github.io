@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f8f7f4" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="module" crossorigin src="/assets/index-TX4Vyafa.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-C727hyM1.css">
+      <title>云端数据仓库：用 Git 托管一份可追溯的内容 · 上下文</title>
+    <meta name="description" content="不申请数据库实例，也能获得带版本历史、缓存加速与原子提交的内容存储。" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://bhaltair.github.io/post/git-as-cloud-database/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="上下文" />
+    <meta property="og:title" content="云端数据仓库：用 Git 托管一份可追溯的内容 · 上下文" />
+    <meta property="og:description" content="不申请数据库实例，也能获得带版本历史、缓存加速与原子提交的内容存储。" />
+    <meta property="og:url" content="https://bhaltair.github.io/post/git-as-cloud-database/" />
+    <meta property="og:image" content="https://fastly.jsdelivr.net/gh/bhaltair/blog-theme-data@main/storage/cover-cloud-v3.svg" />
+    <script id="page-json-ld" type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"云端数据仓库：用 Git 托管一份可追溯的内容","description":"不申请数据库实例，也能获得带版本历史、缓存加速与原子提交的内容存储。","articleBody":"个人博客需要多复杂的数据库？\n\n认真算一算，个人博客的数据其实非常朴素：一组文章、一份站点配置、一些图片附件。为它维护一套数据库实例和备份策略，有时反而比写作本身更累。\n\n于是我选了一个更轻的方案：把云端 Git 仓库当作数据库，把 CDN 当作读缓存。\n数据分层\n\ncloud-data (GitHub 仓库)\n├── db/\n│   ├── articles.json   # 文章集合（云数据库表）\n│   ├── profile.json    # 站点与关于页配置\n│   └── auth.json       # 加密后的管理员认证信息\n└── storage/            # 图片与附件（云端对象存储）\n    ├── cover-.svg\n    └── checklist.md\n读与写各自的路径\n\n1. 读者读取：直接从 raw.githubusercontent.com 拉取 JSON，配合 CDN 分发图片，没有 API 限流焦虑。\n2. 管理员写入：登录后在浏览器调用 GitHub Contents API，以一次 commit 原子地替换文件，天然带历史记录与回滚能力。\n读取原始数据\ncurl -s https://raw.githubusercontent.com/bhaltair/blog-theme-data/main/db/articles.json \\\n  | jq '.items | length'\n这种方案的边界\n\n它不是万能的：不适合高并发写入、不适合需要关系型查询的场景，也不适合多人实时协作。但对于一个「一个人写、很多人读」的博客来说，简单、免费、可迁移，恰恰是最珍贵的特性。\n\n 最好的架构不是最强大的那个，而是五年后你仍然愿意维护的那个。","wordCount":370,"image":["https://fastly.jsdelivr.net/gh/bhaltair/blog-theme-data@main/storage/cover-cloud-v3.svg"],"datePublished":"2026-12-18T15:40:00.000Z","dateModified":"2026-12-18T15:40:00.000Z","inLanguage":"zh-CN","keywords":"架构, 工具","articleSection":"架构","mainEntityOfPage":{"@type":"WebPage","@id":"https://bhaltair.github.io/post/git-as-cloud-database/"},"author":{"@type":"Person","name":"bhaltair","url":"https://bhaltair.github.io/about/"},"publisher":{"@type":"Organization","name":"上下文","url":"https://bhaltair.github.io"},"isAccessibleForFree":true},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://bhaltair.github.io/"},{"@type":"ListItem","position":2,"name":"云端数据仓库：用 Git 托管一份可追溯的内容","item":"https://bhaltair.github.io/post/git-as-cloud-database/"}]}]</script>
+  </head>
+  <body>
+    <div id="root"><article class="container post-page">
+    <header class="post-header">
+      <h1>云端数据仓库：用 Git 托管一份可追溯的内容</h1>
+      <section class="post-lead" aria-label="文章摘要"><span class="tldr-label">摘要</span><p>不申请数据库实例，也能获得带版本历史、缓存加速与原子提交的内容存储。</p></section>
+      <div class="post-meta post-meta-large">
+        <span><time datetime="2026-12-18T15:40:00.000Z">2026 年 12 月 18 日</time></span>
+        <span><a href="/tags/%E6%9E%B6%E6%9E%84/" class="tag-chip small">架构</a><a href="/tags/%E5%B7%A5%E5%85%B7/" class="tag-chip small">工具</a></span>
+      </div>
+    </header>
+    <div class="post-hero-image"><img src="https://fastly.jsdelivr.net/gh/bhaltair/blog-theme-data@main/storage/cover-cloud-v3.svg" alt="云端数据仓库：用 Git 托管一份可追溯的内容" /></div>
+    <div class="markdown-body"><h2 id="个人博客需要多复杂的数据库">个人博客需要多复杂的数据库？</h2>
+<p>认真算一算，个人博客的数据其实非常朴素：一组文章、一份站点配置、一些图片附件。为它维护一套数据库实例和备份策略，有时反而比写作本身更累。</p>
+<p>于是我选了一个更轻的方案：<strong>把云端 Git 仓库当作数据库，把 CDN 当作读缓存</strong>。</p>
+<h3 id="数据分层">数据分层</h3>
+<div class="code-block"><div class="code-header"><span>text</span><button type="button" class="code-copy" title="复制代码">复制</button></div><pre><code class="hljs language-text">cloud-data (GitHub 仓库)
+├── db/
+│   ├── articles.json   # 文章集合（云数据库表）
+│   ├── profile.json    # 站点与关于页配置
+│   └── auth.json       # 加密后的管理员认证信息
+└── storage/            # 图片与附件（云端对象存储）
+    ├── cover-*.svg
+    └── checklist.md</code></pre></div>
+<h3 id="读与写各自的路径">读与写各自的路径</h3>
+<ol>
+<li><strong>读者读取</strong>：直接从 <code>raw.githubusercontent.com</code> 拉取 JSON，配合 CDN 分发图片，没有 API 限流焦虑。</li>
+<li><strong>管理员写入</strong>：登录后在浏览器调用 GitHub Contents API，以一次 commit 原子地替换文件，天然带历史记录与回滚能力。</li>
+</ol>
+<div class="code-block"><div class="code-header"><span>bash</span><button type="button" class="code-copy" title="复制代码">复制</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># 读取原始数据</span>
+curl <span class="hljs-attr">-s</span> https://raw.githubusercontent.com/bhaltair/blog-theme-data/main/db/articles.json \
+  | jq <span class="hljs-string">&#x27;.items | length&#x27;</span></code></pre></div>
+<h3 id="这种方案的边界">这种方案的边界</h3>
+<p>它不是万能的：不适合高并发写入、不适合需要关系型查询的场景，也不适合多人实时协作。但对于一个「一个人写、很多人读」的博客来说，简单、免费、可迁移，恰恰是最珍贵的特性。</p>
+<blockquote>
+<p>最好的架构不是最强大的那个，而是五年后你仍然愿意维护的那个。</p>
+</blockquote>
+</div>
+  </article></div>
+  </body>
+</html>

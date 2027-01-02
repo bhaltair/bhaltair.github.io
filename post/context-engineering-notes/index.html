@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f8f7f4" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="module" crossorigin src="/assets/index-TX4Vyafa.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-C727hyM1.css">
+      <title>上下文工程：比提示词更重要的事 · 上下文</title>
+    <meta name="description" content="当模型能力越来越接近，决定输出质量的往往是「给它看了什么」而不是「怎么命令它」。" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://bhaltair.github.io/post/context-engineering-notes/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="上下文" />
+    <meta property="og:title" content="上下文工程：比提示词更重要的事 · 上下文" />
+    <meta property="og:description" content="当模型能力越来越接近，决定输出质量的往往是「给它看了什么」而不是「怎么命令它」。" />
+    <meta property="og:url" content="https://bhaltair.github.io/post/context-engineering-notes/" />
+    <meta property="og:image" content="https://fastly.jsdelivr.net/gh/bhaltair/blog-theme-data@main/storage/cover-context-v3.svg" />
+    <script id="page-json-ld" type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"上下文工程：比提示词更重要的事","description":"当模型能力越来越接近，决定输出质量的往往是「给它看了什么」而不是「怎么命令它」。","articleBody":"从「咒语」到「供给」\n\n早期大家热衷于收集提示词模板，仿佛找到一句神奇的话，模型就会突然变聪明。用得久了才发现：提示词决定语气，上下文决定事实。\n\n所谓上下文工程，是把「模型需要知道什么」当成一项系统设计来做：该放什么、不该放什么、按什么顺序放、什么时候压缩、什么时候重新取。\n一个最小可用的上下文分层\n\n1. 稳定层：项目约定、技术栈、编码风格（长期不变）\n2. 任务层：本次目标、验收标准、禁止事项\n3. 证据层：相关文件内容、报错日志、测试输出\n4. 状态层：已完成步骤与待办（多轮协作时滚动更新）\n\n把稳定层和任务层写进项目里的 AGENTS.md 或 CLAUDE.md，比每次对话重敲一遍省心得多。\n三个容易踩的坑\n\n- 堆料不等于清楚：把整个仓库塞进窗口，反而会淹没真正的约束\n- 过期上下文更危险：改动之后没更新说明，模型会一本正经地依据旧事实写代码\n- 缺少反馈闭环：不跑测试、不贴报错，模型只能继续猜\n\n| 做法 | 短期成本 | 长期收益 |\n| --- | --- | --- |\n| 每次重新描述背景 | 低 | 低，且容易遗漏 |\n| 维护一份项目约定文件 | 中 | 高，团队成员都能复用 |\n| 把验收命令写进任务 | 低 | 高，显著减少返工 |\n这和写博客有什么关系\n\n其实一模一样：一篇好文章，也是把足够的上下文交给读者——问题从哪来、尝试过什么、为什么这样取舍。模型与读者都需要被认真对待。\n\n 与其不断优化「怎么问」，不如先想清楚「该让它看见什么」。","wordCount":468,"image":["https://fastly.jsdelivr.net/gh/bhaltair/blog-theme-data@main/storage/cover-context-v3.svg"],"datePublished":"2026-12-30T21:10:00.000Z","dateModified":"2026-12-30T21:10:00.000Z","inLanguage":"zh-CN","keywords":"AI, 架构","articleSection":"AI","mainEntityOfPage":{"@type":"WebPage","@id":"https://bhaltair.github.io/post/context-engineering-notes/"},"author":{"@type":"Person","name":"bhaltair","url":"https://bhaltair.github.io/about/"},"publisher":{"@type":"Organization","name":"上下文","url":"https://bhaltair.github.io"},"isAccessibleForFree":true},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://bhaltair.github.io/"},{"@type":"ListItem","position":2,"name":"上下文工程：比提示词更重要的事","item":"https://bhaltair.github.io/post/context-engineering-notes/"}]}]</script>
+  </head>
+  <body>
+    <div id="root"><article class="container post-page">
+    <header class="post-header">
+      <h1>上下文工程：比提示词更重要的事</h1>
+      <section class="post-lead" aria-label="文章摘要"><span class="tldr-label">摘要</span><p>当模型能力越来越接近，决定输出质量的往往是「给它看了什么」而不是「怎么命令它」。</p></section>
+      <div class="post-meta post-meta-large">
+        <span><time datetime="2026-12-30T21:10:00.000Z">2026 年 12 月 31 日</time></span>
+        <span><a href="/tags/AI/" class="tag-chip small">AI</a><a href="/tags/%E6%9E%B6%E6%9E%84/" class="tag-chip small">架构</a></span>
+      </div>
+    </header>
+    <div class="post-hero-image"><img src="https://fastly.jsdelivr.net/gh/bhaltair/blog-theme-data@main/storage/cover-context-v3.svg" alt="上下文工程：比提示词更重要的事" /></div>
+    <div class="markdown-body"><h2 id="从咒语到供给">从「咒语」到「供给」</h2>
+<p>早期大家热衷于收集提示词模板，仿佛找到一句神奇的话，模型就会突然变聪明。用得久了才发现：<strong>提示词决定语气，上下文决定事实</strong>。</p>
+<p>所谓上下文工程，是把「模型需要知道什么」当成一项系统设计来做：该放什么、不该放什么、按什么顺序放、什么时候压缩、什么时候重新取。</p>
+<h3 id="一个最小可用的上下文分层">一个最小可用的上下文分层</h3>
+<div class="code-block"><div class="code-header"><span>text</span><button type="button" class="code-copy" title="复制代码">复制</button></div><pre><code class="hljs language-text">1. 稳定层：项目约定、技术栈、编码风格（长期不变）
+2. 任务层：本次目标、验收标准、禁止事项
+3. 证据层：相关文件内容、报错日志、测试输出
+4. 状态层：已完成步骤与待办（多轮协作时滚动更新）</code></pre></div>
+<p>把稳定层和任务层写进项目里的 <code>AGENTS.md</code> 或 <code>CLAUDE.md</code>，比每次对话重敲一遍省心得多。</p>
+<h3 id="三个容易踩的坑">三个容易踩的坑</h3>
+<ul>
+<li><strong>堆料不等于清楚</strong>：把整个仓库塞进窗口，反而会淹没真正的约束</li>
+<li><strong>过期上下文更危险</strong>：改动之后没更新说明，模型会一本正经地依据旧事实写代码</li>
+<li><strong>缺少反馈闭环</strong>：不跑测试、不贴报错，模型只能继续猜</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>做法</th>
+<th>短期成本</th>
+<th>长期收益</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>每次重新描述背景</td>
+<td>低</td>
+<td>低，且容易遗漏</td>
+</tr>
+<tr>
+<td>维护一份项目约定文件</td>
+<td>中</td>
+<td>高，团队成员都能复用</td>
+</tr>
+<tr>
+<td>把验收命令写进任务</td>
+<td>低</td>
+<td>高，显著减少返工</td>
+</tr>
+</tbody></table>
+<h3 id="这和写博客有什么关系">这和写博客有什么关系</h3>
+<p>其实一模一样：一篇好文章，也是把足够的上下文交给读者——问题从哪来、尝试过什么、为什么这样取舍。模型与读者都需要被认真对待。</p>
+<blockquote>
+<p>与其不断优化「怎么问」，不如先想清楚「该让它看见什么」。</p>
+</blockquote>
+</div>
+  </article></div>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <title>页面跳转中 · 上下文</title>
+  </head>
+  <body>
+    <p>正在跳转到对应页面…</p>
+    <script>
+      (function () {
+        var hash = location.hash || '';
+        if (hash.indexOf('#/') === 0) { location.replace(hash.slice(1)); return; }
+        var path = location.pathname + (location.search || '');
+        if (path !== '/' && path.indexOf('/index.html') === -1) {
+          try { sessionStorage.setItem('spa_redirect', path); } catch (e) {}
+        }
+        location.replace('/');
+      })();
+    </script>
+  </body>
+</html>

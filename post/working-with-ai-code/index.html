@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f8f7f4" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="module" crossorigin src="/assets/index-TX4Vyafa.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-C727hyM1.css">
+      <title>和 AI 一起写代码：一份克制的协作清单 · 上下文</title>
+    <meta name="description" content="模型能很快给出答案，但把问题说清楚、把结果验收好，依然是人自己的工作。" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://bhaltair.github.io/post/working-with-ai-code/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="上下文" />
+    <meta property="og:title" content="和 AI 一起写代码：一份克制的协作清单 · 上下文" />
+    <meta property="og:description" content="模型能很快给出答案，但把问题说清楚、把结果验收好，依然是人自己的工作。" />
+    <meta property="og:url" content="https://bhaltair.github.io/post/working-with-ai-code/" />
+    <meta property="og:image" content="https://fastly.jsdelivr.net/gh/bhaltair/blog-theme-data@main/storage/cover-ai-v3.svg" />
+    <script id="page-json-ld" type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"和 AI 一起写代码：一份克制的协作清单","description":"模型能很快给出答案，但把问题说清楚、把结果验收好，依然是人自己的工作。","articleBody":"先给上下文，再谈提示词\n\n一开始用 AI 写代码，我总在琢磨「怎么说得更像prompt」。后来发现，绝大多数效果差异并不来自措辞技巧，而是有没有把上下文给够：项目结构、已有约定、边界条件、不能改动的部分。\n\n一段好的委托大概长这样：\n\n目标：给文章列表加上按标签筛选\n约束：不引入新依赖；沿用现有 CSS 变量；保持 URL 可分享\n上下文：src/pages/HomePage.tsx 已维护 tagCounts；路由使用 HashRouter\n验收：点击标签后列表更新，刷新页面仍保持筛选\n我常做的四件事\n\n| 阶段 | 人负责 | AI 负责 |\n| --- | --- | --- |\n| 定义问题 | 明确目标、约束与验收标准 | 追问遗漏的边界条件 |\n| 方案探索 | 比较取舍、决定架构 | 快速列出可行方案与样板代码 |\n| 实现 | 拆小任务、逐段审查 | 生成初稿、补齐样板、写测试 |\n| 验收 | 跑构建、读 diff、承担最终责任 | 解释改动、定位回归 |\n三条不太舒服但很有用的习惯\n\n1. 一次只改一处：让 AI 同时重构五个文件，成本和风险都会指数级上升\n2. 要求它先说计划再动手：计划里往往能看出它有没有误解需求\n3. 不把「看起来对」当通过：编译通过、类型通过、页面上真的跑通，是三件不同的事\n\n AI 像一位读得很快、记性很好、但不太了解你为什么这么做的搭档。上下文给得越诚实，它帮得越多。\n一点边界感\n\n我更愿意把 AI 当成放大器而非替代品：它能放大清晰的判断，也会放大模糊的想法。写作与工程里真正稀缺的，始终是知道自己要什么、以及为什么。","wordCount":474,"image":["https://fastly.jsdelivr.net/gh/bhaltair/blog-theme-data@main/storage/cover-ai-v3.svg"],"datePublished":"2026-12-05T11:15:00.000Z","dateModified":"2026-12-06T09:40:00.000Z","inLanguage":"zh-CN","keywords":"AI, 工具","articleSection":"AI","mainEntityOfPage":{"@type":"WebPage","@id":"https://bhaltair.github.io/post/working-with-ai-code/"},"author":{"@type":"Person","name":"bhaltair","url":"https://bhaltair.github.io/about/"},"publisher":{"@type":"Organization","name":"上下文","url":"https://bhaltair.github.io"},"isAccessibleForFree":true},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://bhaltair.github.io/"},{"@type":"ListItem","position":2,"name":"和 AI 一起写代码：一份克制的协作清单","item":"https://bhaltair.github.io/post/working-with-ai-code/"}]}]</script>
+  </head>
+  <body>
+    <div id="root"><article class="container post-page">
+    <header class="post-header">
+      <h1>和 AI 一起写代码：一份克制的协作清单</h1>
+      <section class="post-lead" aria-label="文章摘要"><span class="tldr-label">摘要</span><p>模型能很快给出答案，但把问题说清楚、把结果验收好，依然是人自己的工作。</p></section>
+      <div class="post-meta post-meta-large">
+        <span><time datetime="2026-12-05T11:15:00.000Z">2026 年 12 月 5 日</time></span>
+        <span><a href="/tags/AI/" class="tag-chip small">AI</a><a href="/tags/%E5%B7%A5%E5%85%B7/" class="tag-chip small">工具</a></span>
+      </div>
+    </header>
+    <div class="post-hero-image"><img src="https://fastly.jsdelivr.net/gh/bhaltair/blog-theme-data@main/storage/cover-ai-v3.svg" alt="和 AI 一起写代码：一份克制的协作清单" /></div>
+    <div class="markdown-body"><h2 id="先给上下文再谈提示词">先给上下文，再谈提示词</h2>
+<p>一开始用 AI 写代码，我总在琢磨「怎么说得更像prompt」。后来发现，绝大多数效果差异并不来自措辞技巧，而是<strong>有没有把上下文给够</strong>：项目结构、已有约定、边界条件、不能改动的部分。</p>
+<p>一段好的委托大概长这样：</p>
+<div class="code-block"><div class="code-header"><span>text</span><button type="button" class="code-copy" title="复制代码">复制</button></div><pre><code class="hljs language-text">目标：给文章列表加上按标签筛选
+约束：不引入新依赖；沿用现有 CSS 变量；保持 URL 可分享
+上下文：src/pages/HomePage.tsx 已维护 tagCounts；路由使用 HashRouter
+验收：点击标签后列表更新，刷新页面仍保持筛选</code></pre></div>
+<h3 id="我常做的四件事">我常做的四件事</h3>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>人负责</th>
+<th>AI 负责</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>定义问题</td>
+<td>明确目标、约束与验收标准</td>
+<td>追问遗漏的边界条件</td>
+</tr>
+<tr>
+<td>方案探索</td>
+<td>比较取舍、决定架构</td>
+<td>快速列出可行方案与样板代码</td>
+</tr>
+<tr>
+<td>实现</td>
+<td>拆小任务、逐段审查</td>
+<td>生成初稿、补齐样板、写测试</td>
+</tr>
+<tr>
+<td>验收</td>
+<td>跑构建、读 diff、承担最终责任</td>
+<td>解释改动、定位回归</td>
+</tr>
+</tbody></table>
+<h3 id="三条不太舒服但很有用的习惯">三条不太舒服但很有用的习惯</h3>
+<ol>
+<li><strong>一次只改一处</strong>：让 AI 同时重构五个文件，成本和风险都会指数级上升</li>
+<li><strong>要求它先说计划再动手</strong>：计划里往往能看出它有没有误解需求</li>
+<li><strong>不把「看起来对」当通过</strong>：编译通过、类型通过、页面上真的跑通，是三件不同的事</li>
+</ol>
+<blockquote>
+<p>AI 像一位读得很快、记性很好、但不太了解你为什么这么做的搭档。上下文给得越诚实，它帮得越多。</p>
+</blockquote>
+<h3 id="一点边界感">一点边界感</h3>
+<p>我更愿意把 AI 当成放大器而非替代品：它能放大清晰的判断，也会放大模糊的想法。写作与工程里真正稀缺的，始终是<strong>知道自己要什么、以及为什么</strong>。</p>
+</div>
+  </article></div>
+  </body>
+</html>

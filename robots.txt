@@ -1,0 +1,29 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /editor
+Disallow: /login
+
+User-agent: GPTBot
+Allow: /
+Disallow: /admin
+Disallow: /editor
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin
+Disallow: /editor
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://bhaltair.github.io/sitemap.xml

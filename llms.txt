@@ -1,0 +1,26 @@
+# 上下文
+
+> 关于 AI、代码与日常思考的个人笔记
+
+记录 AI 工程实践、工具方法与阅读思考。把零散的输入放进同一段窗口，慢慢推演出自己的判断。
+
+- 站点：https://bhaltair.github.io/
+- 作者：bhaltair
+- 完整语料：https://bhaltair.github.io/llms-full.txt
+- 文章数：7
+- 最后更新：2027-01-02
+
+## 文章
+
+- [上下文工程：比提示词更重要的事](https://bhaltair.github.io/post/context-engineering-notes/): 当模型能力越来越接近，决定输出质量的往往是「给它看了什么」而不是「怎么命令它」。 (2026-12-30；标签：AI、架构)
+- [开始写作：为什么我又搭了一个博客](https://bhaltair.github.io/post/why-another-blog/): 在信息流越来越短的时代，重新给自己留一块可以慢慢写字、慢慢读的地方。 (2026-12-28；标签：随想、写作)
+- [把 Markdown 渲染做到舒服，需要注意哪些细节](https://bhaltair.github.io/post/comfortable-markdown-rendering/): 从代码高亮、目录锚点到 XSS 防护，拆解一个好用阅读器的实现清单。 (2026-12-24；标签：前端、Markdown)
+- [云端数据仓库：用 Git 托管一份可追溯的内容](https://bhaltair.github.io/post/git-as-cloud-database/): 不申请数据库实例，也能获得带版本历史、缓存加速与原子提交的内容存储。 (2026-12-18；标签：架构、工具)
+- [Web Crypto 实战：无服务端也能做可靠的登录认证](https://bhaltair.github.io/post/web-crypto-auth/): 用 PBKDF2 与 AES-GCM 保护云端写入凭据，理清「能做什么」与「不能做什么」。 (2026-12-12；标签：前端、安全)
+- [和 AI 一起写代码：一份克制的协作清单](https://bhaltair.github.io/post/working-with-ai-code/): 模型能很快给出答案，但把问题说清楚、把结果验收好，依然是人自己的工作。 (2026-12-05；标签：AI、工具)
+- [深夜书桌：关于慢下来的三件小事](https://bhaltair.github.io/post/three-things-slowing-down/): 关掉通知、写三行日记、留一段无目的阅读，给忙碌的日子留一点余白。 (2026-11-29；标签：随想、生活)
+
+## 其他页面
+
+- [关于](https://bhaltair.github.io/about/): bhaltair 与「上下文」的介绍
+- [标签分类](https://bhaltair.github.io/tags/): 共 9 个标签

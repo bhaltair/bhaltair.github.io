@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f8f7f4" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="module" crossorigin src="/assets/index-TX4Vyafa.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-C727hyM1.css">
+      <title>把 Markdown 渲染做到舒服，需要注意哪些细节 · 上下文</title>
+    <meta name="description" content="从代码高亮、目录锚点到 XSS 防护，拆解一个好用阅读器的实现清单。" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://bhaltair.github.io/post/comfortable-markdown-rendering/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="上下文" />
+    <meta property="og:title" content="把 Markdown 渲染做到舒服，需要注意哪些细节 · 上下文" />
+    <meta property="og:description" content="从代码高亮、目录锚点到 XSS 防护，拆解一个好用阅读器的实现清单。" />
+    <meta property="og:url" content="https://bhaltair.github.io/post/comfortable-markdown-rendering/" />
+    <meta property="og:image" content="https://fastly.jsdelivr.net/gh/bhaltair/blog-theme-data@main/storage/cover-markdown-v3.svg" />
+    <script id="page-json-ld" type="application/ld+json">[{"@context":"https://schema.org","@type":"BlogPosting","headline":"把 Markdown 渲染做到舒服，需要注意哪些细节","description":"从代码高亮、目录锚点到 XSS 防护，拆解一个好用阅读器的实现清单。","articleBody":"Markdown 只是起点\n\n把 Markdown 转成 HTML 只需要一行代码，但让读者「读得舒服」却是一堆细节的叠加。\n1. 排版与节奏\n\n正文行高建议落在 1.75  1.9，单行宽度控制在 65  75ch。中文尤其需要段间距，否则大段文字会糊成一片。\n\n| 元素 | 建议值 | 原因 |\n| --- | --- | --- |\n| 正文字号 | 16px | 长时间阅读不疲劳 |\n| 行高 | 1.85 | 给中文留呼吸感 |\n| 段落间距 | 1.2em | 区分思路单元 |\n| 代码字号 | 14px | 与正文形成层级 |\n2. 代码块要能看懂、能复制\n\n带语言标识的高亮是基本礼貌，右上角放一个「复制」按钮更贴心：\n\nimport { marked } from 'marked';\nimport DOMPurify from 'dompurify';\n\nexport function renderMarkdown(source: string): string {\n  const raw = marked.parse(source, { gfm: true, breaks: false }) as string;\n  return DOMPurify.sanitize(raw);\n}\n3. 安全永远排在后面一步\n\nMarkdown 允许嵌入原始 HTML，因此渲染结果必须消毒。别把 DOMPurify 当成可选项：\n\n 任何来自云端、评论区或他人编辑的内容，都应默认视为不可信输入。\n4. 长文需要目录与阅读进度\n\n当文章超过三屏，自动提取 h2 / h3 生成侧边目录，并给标题补上稳定的 id，读者才能随时定位。配合顶部一条细细的阅读进度条，体验会完整很多。\n小结\n\n好的阅读体验不靠花哨动效，而是把行宽、留白、对比度、代码与目录这些基础项逐个做对。","wordCount":375,"image":["https://fastly.jsdelivr.net/gh/bhaltair/blog-theme-data@main/storage/cover-markdown-v3.svg"],"datePublished":"2026-12-24T09:00:00.000Z","dateModified":"2026-12-25T12:30:00.000Z","inLanguage":"zh-CN","keywords":"前端, Markdown","articleSection":"前端","mainEntityOfPage":{"@type":"WebPage","@id":"https://bhaltair.github.io/post/comfortable-markdown-rendering/"},"author":{"@type":"Person","name":"bhaltair","url":"https://bhaltair.github.io/about/"},"publisher":{"@type":"Organization","name":"上下文","url":"https://bhaltair.github.io"},"isAccessibleForFree":true},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://bhaltair.github.io/"},{"@type":"ListItem","position":2,"name":"把 Markdown 渲染做到舒服，需要注意哪些细节","item":"https://bhaltair.github.io/post/comfortable-markdown-rendering/"}]}]</script>
+  </head>
+  <body>
+    <div id="root"><article class="container post-page">
+    <header class="post-header">
+      <h1>把 Markdown 渲染做到舒服，需要注意哪些细节</h1>
+      <section class="post-lead" aria-label="文章摘要"><span class="tldr-label">摘要</span><p>从代码高亮、目录锚点到 XSS 防护，拆解一个好用阅读器的实现清单。</p></section>
+      <div class="post-meta post-meta-large">
+        <span><time datetime="2026-12-24T09:00:00.000Z">2026 年 12 月 24 日</time></span>
+        <span><a href="/tags/%E5%89%8D%E7%AB%AF/" class="tag-chip small">前端</a><a href="/tags/Markdown/" class="tag-chip small">Markdown</a></span>
+      </div>
+    </header>
+    <div class="post-hero-image"><img src="https://fastly.jsdelivr.net/gh/bhaltair/blog-theme-data@main/storage/cover-markdown-v3.svg" alt="把 Markdown 渲染做到舒服，需要注意哪些细节" /></div>
+    <div class="markdown-body"><h2 id="markdown-只是起点">Markdown 只是起点</h2>
+<p>把 Markdown 转成 HTML 只需要一行代码，但让读者「读得舒服」却是一堆细节的叠加。</p>
+<h3 id="1-排版与节奏">1. 排版与节奏</h3>
+<p>正文行高建议落在 <code>1.75 ~ 1.9</code>，单行宽度控制在 <code>65 ~ 75ch</code>。中文尤其需要段间距，否则大段文字会糊成一片。</p>
+<table>
+<thead>
+<tr>
+<th>元素</th>
+<th>建议值</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>正文字号</td>
+<td>16px</td>
+<td>长时间阅读不疲劳</td>
+</tr>
+<tr>
+<td>行高</td>
+<td>1.85</td>
+<td>给中文留呼吸感</td>
+</tr>
+<tr>
+<td>段落间距</td>
+<td>1.2em</td>
+<td>区分思路单元</td>
+</tr>
+<tr>
+<td>代码字号</td>
+<td>14px</td>
+<td>与正文形成层级</td>
+</tr>
+</tbody></table>
+<h3 id="2-代码块要能看懂能复制">2. 代码块要能看懂、能复制</h3>
+<p>带语言标识的高亮是基本礼貌，右上角放一个「复制」按钮更贴心：</p>
+<div class="code-block"><div class="code-header"><span>ts</span><button type="button" class="code-copy" title="复制代码">复制</button></div><pre><code class="hljs language-ts"><span class="hljs-keyword">import</span> { marked } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;marked&#x27;</span>;
+<span class="hljs-keyword">import</span> <span class="hljs-title class_">DOMPurify</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;dompurify&#x27;</span>;
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">renderMarkdown</span>(<span class="hljs-params"><span class="hljs-attr">source</span>: <span class="hljs-built_in">string</span></span>): <span class="hljs-built_in">string</span> {
+  <span class="hljs-keyword">const</span> raw = marked.<span class="hljs-title function_">parse</span>(source, { <span class="hljs-attr">gfm</span>: <span class="hljs-literal">true</span>, <span class="hljs-attr">breaks</span>: <span class="hljs-literal">false</span> }) <span class="hljs-keyword">as</span> <span class="hljs-built_in">string</span>;
+  <span class="hljs-keyword">return</span> <span class="hljs-title class_">DOMPurify</span>.<span class="hljs-title function_">sanitize</span>(raw);
+}</code></pre></div>
+<h3 id="3-安全永远排在后面一步">3. 安全永远排在后面一步</h3>
+<p>Markdown 允许嵌入原始 HTML，因此<strong>渲染结果必须消毒</strong>。别把 <code>DOMPurify</code> 当成可选项：</p>
+<blockquote>
+<p>任何来自云端、评论区或他人编辑的内容，都应默认视为不可信输入。</p>
+</blockquote>
+<h3 id="4-长文需要目录与阅读进度">4. 长文需要目录与阅读进度</h3>
+<p>当文章超过三屏，自动提取 <code>h2 / h3</code> 生成侧边目录，并给标题补上稳定的 <code>id</code>，读者才能随时定位。配合顶部一条细细的阅读进度条，体验会完整很多。</p>
+<h3 id="小结">小结</h3>
+<p>好的阅读体验不靠花哨动效，而是把行宽、留白、对比度、代码与目录这些基础项逐个做对。</p>
+</div>
+  </article></div>
+  </body>
+</html>
